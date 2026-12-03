@@ -1,5 +1,5 @@
 import { checkMany } from "./async.js";
-import { averageDelayMs, checkLotteryNumber } from "./mockApi.js";
+import { checkLotteryNumber } from "./mockApi.js";
 
 const labels = {
   checked: "Шалгасан",
@@ -43,7 +43,6 @@ export async function onSubmit(event, {
   checkManyFn = checkMany,
   api = checkLotteryNumber,
   timeoutMs = 1_200,
-  averageMs = averageDelayMs,
   setController = () => {}
 }) {
   event.preventDefault();
@@ -60,7 +59,6 @@ export async function onSubmit(event, {
   elements.status.textContent = "Шалгаж байна…";
   const mode = elements.modeSelect.value;
   const limit = limitForMode(mode, numbers.length);
-  const startedAt = performance.now();
 
   try {
     const results = await checkManyFn(numbers, {
@@ -69,7 +67,8 @@ export async function onSubmit(event, {
       timeoutMs,
       signal: controller.signal
     });
-    
+    showResult(elements.results, results);
+    elements.status.textContent = `${results.length} дугаар шалгав.`;
   } catch (error) {
     elements.status.textContent = `Шалгалт амжилтгүй: ${error.message}`;
   } finally {

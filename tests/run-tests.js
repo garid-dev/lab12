@@ -337,7 +337,7 @@ test("showResult writes user-provided values through textContent", () => {
   assert.equal(container.children[0].innerHTML, undefined);
 });
 
-test("onSubmit checks the selected mode and reports measured and theoretical time", async () => {
+test("onSubmit checks the selected mode and shows the results", async () => {
   assert.deepEqual(parseNumbers(" 123456,\n234567; 345678 "), ["123456", "234567", "345678"]);
   const elements = fakeElements();
   elements.numberInput.value = "123456\n234567";
@@ -345,7 +345,6 @@ test("onSubmit checks the selected mode and reports measured and theoretical tim
   let receivedOptions;
   const controller = createPageController({
     elements,
-    averageMs: 100,
     checkManyFn: async (numbers, options) => {
       receivedOptions = options;
       return numbers.map((number) => ({ number, status: "checked", result: { won: false } }));
@@ -354,7 +353,7 @@ test("onSubmit checks the selected mode and reports measured and theoretical tim
   await controller.onSubmit({ preventDefault() {} });
   assert.equal(receivedOptions.limit, 3);
   assert.equal(elements.results.children.length, 2);
-  assert.match(elements.status.textContent, /Онолын ойролцоо: 100 мс/);
+  assert.equal(elements.status.textContent, "2 дугаар шалгав.");
   assert.equal(elements.form.attributes["aria-busy"], "false");
 });
 
