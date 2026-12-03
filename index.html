@@ -3,17 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Лаб 12 — асинхрон JavaScript, timeout, retry, concurrency хязгаарлалт.">
   <meta name="theme-color" content="#eef4ff">
-  <title>Лаб 12 — Асинхрон сугалаа шалгагч</title>
+  <title>Сугалаа шалгагч</title>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container">
-      <p class="eyebrow">ВЭБ ЗОХИОМЖ · ЛАБ 12</p>
-      <h1>Асинхрон сугалаа шалгагч</h1>
+      <h1>Сугалаа шалгагч</h1>
       <p class="intro">Жишиг серверт олон дугаар явуулж <code>async/await</code>, timeout болон зэрэгцээ ажиллагааг туршина.</p>
     </div>
   </header>
@@ -52,11 +50,6 @@
       <p class="hint">Демо нөхцөл: 000-аар эхэлсэн дугаар серверийн алдаа өгнө; 9-өөр төгссөн дугаар timeout болно; 7-оор төгссөн дугаар хожсон гэж үзнэ. Цуцлах товч нь явж буй хүсэлтийг зогсооно.</p>
     </section>
 
-    <section class="panel" aria-labelledby="theory-title">
-      <p class="eyebrow">ХЭМЖИЛТИЙН ХАРЬЦУУЛАЛТ</p>
-      <h2 id="theory-title">Онолын хүлээгдэх хугацаа</h2>
-      <p>Жишиг серверийн дундаж хариу <strong>425 мс</strong>. 5 дугаарт дараалсан горим ойролцоогоор 5 × 425 = <strong>2125 мс</strong>, 3-аар зэрэг нь 2 багц × 425 = <strong>850 мс</strong>, бүгд зэрэг нь 1 × 425 = <strong>425 мс</strong>. Бодит хэмжилт серверийн жишиг саатлаас хамаарч хэлбэлзэнэ.</p>
-    </section>
   </main>
 
   <footer class="container footer">Лаб 12 · Асинхрон JavaScript · mockApi.js нь бодит сервер биш</footer>
