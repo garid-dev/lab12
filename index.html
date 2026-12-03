@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Лаб 12 — асинхрон JavaScript, timeout, retry, concurrency хязгаарлалт.">
+  <meta name="theme-color" content="#eef4ff">
+  <title>Лаб 12 — Асинхрон сугалаа шалгагч</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">ВЭБ ЗОХИОМЖ · ЛАБ 12</p>
+      <h1>Асинхрон сугалаа шалгагч</h1>
+      <p class="intro">Жишиг серверт олон дугаар явуулж <code>async/await</code>, timeout болон зэрэгцээ ажиллагааг туршина.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" aria-labelledby="check-title">
+      <h2 id="check-title">Сугалааны дугаар шалгах</h2>
+      <p class="hint">6 оронтой дугааруудыг мөр, таслал эсвэл цэгтэй таслалаар тусгаарлана. Жишээ: 123457, 234568, 345670, 456781, 567892.</p>
+      <form id="lottery-form" aria-busy="false">
+        <label for="ticket-numbers">Дугаарууд</label>
+        <textarea id="ticket-numbers" name="numbers" rows="5" spellcheck="false">123457
+234568
+345670
+456781
+567892</textarea>
+        <div class="controls">
+          <label for="check-mode">Шалгах горим</label>
+          <select id="check-mode" name="mode">
+            <option value="sequential">Дараалан (1 хүсэлт)</option>
+            <option value="three">3-аар зэрэг</option>
+            <option value="all">Бүгдийг зэрэг</option>
+          </select>
+          <button id="submit-button" class="button button--primary" type="submit">Шалгаж хугацааг хэмжих</button>
+          <button id="cancel-button" class="button button--secondary" type="button" disabled>Цуцлах</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">5 жишиг дугаар бэлэн.</p>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="results-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">ШИЙДВЭРЛЭСЭН ҮР ДҮН</p><h2 id="results-title">Шалгалтын хариу</h2></div>
+        <span class="server-badge">MOCK API</span>
+      </div>
+      <ul id="results" class="results" aria-live="polite"></ul>
+      <p class="hint">Демо нөхцөл: 000-аар эхэлсэн дугаар серверийн алдаа өгнө; 9-өөр төгссөн дугаар timeout болно; 7-оор төгссөн дугаар хожсон гэж үзнэ. Цуцлах товч нь явж буй хүсэлтийг зогсооно.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="theory-title">
+      <p class="eyebrow">ХЭМЖИЛТИЙН ХАРЬЦУУЛАЛТ</p>
+      <h2 id="theory-title">Онолын хүлээгдэх хугацаа</h2>
+      <p>Жишиг серверийн дундаж хариу <strong>425 мс</strong>. 5 дугаарт дараалсан горим ойролцоогоор 5 × 425 = <strong>2125 мс</strong>, 3-аар зэрэг нь 2 багц × 425 = <strong>850 мс</strong>, бүгд зэрэг нь 1 × 425 = <strong>425 мс</strong>. Бодит хэмжилт серверийн жишиг саатлаас хамаарч хэлбэлзэнэ.</p>
+    </section>
+  </main>
+
+  <footer class="container footer">Лаб 12 · Асинхрон JavaScript · mockApi.js нь бодит сервер биш</footer>
+</body>
+</html>
