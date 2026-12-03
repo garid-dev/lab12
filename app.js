@@ -69,12 +69,7 @@ export async function onSubmit(event, {
       timeoutMs,
       signal: controller.signal
     });
-    const elapsed = performance.now() - startedAt;
-    const theoretical = Math.ceil(numbers.length / limit) * averageMs;
-    showResult(elements.results, results);
-    elements.status.textContent =
-      `${results.length} дугаар шалгав · Бодит: ${Math.round(elapsed)} мс · ` +
-      `Онолын ойролцоо: ${theoretical} мс (${limit === 1 ? "дараалан" : `зэрэг ${limit}`})`;
+    
   } catch (error) {
     elements.status.textContent = `Шалгалт амжилтгүй: ${error.message}`;
   } finally {
