@@ -14,8 +14,8 @@ test("sleep waits for the requested interval", async () => {
 });
 
 test("sleep rejects invalid durations", async () => {
-  await assert.rejects(sleep(-1), RangeError);
-  await assert.rejects(sleep(Infinity), RangeError);
+  assert.throws(() => sleep(-1), RangeError);
+  assert.throws(() => sleep(Infinity), RangeError);
 });
 
 test("sleep rejects when its signal is aborted", async () => {
@@ -40,7 +40,7 @@ test("withTimeout rejects when cancelled", async () => {
   controller.abort();
   await assert.rejects(pending, { name: "AbortError" });
   await assert.rejects(withTimeout(Promise.reject(new Error("source")), 100), /source/);
-  await assert.rejects(withTimeout(Promise.resolve(), -2), RangeError);
+  assert.throws(() => withTimeout(Promise.resolve(), -2), RangeError);
 });
 
 test("retry returns the first successful result", async () => {

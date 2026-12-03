@@ -1,5 +1,5 @@
 function abortError(reason) {
-  if (reason instanceof Error) return reason;
+  if (reason instanceof Error && reason.name !== "AbortError") return reason;
   const error = new Error(typeof reason === "string" ? reason : "Үйлдлийг цуцаллаа.");
   error.name = "AbortError";
   return error;
